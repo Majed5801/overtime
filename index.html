@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حاسبة الأوفر تايم</title>
-<meta name="claude:search" content="حاسبة وسجل أوفر تايم بالعربي. يختار المستخدم التاريخ ويكتب عدد الساعات، وتحدد الصفحة النورمال أو الدبل من جدول الدوام، وتحسب المبلغ من الراتب الأساسي وتجمعه في إجمالي واحد، مع زر لمسح الكل والبدء من جديد. يقدر يعدل أو يحذف أي إدخال، والبيانات تنحفظ في الجهاز. Overtime pay log and calculator.">
+<meta name="claude:search" content="حاسبة وسجل أوفر تايم بالعربي. يختار المستخدم التاريخ ويكتب عدد الساعات، وتحدد الصفحة النورمال أو الدبل من جدول الدوام (أول يوم راحة دبل)، وتحسب المبلغ من الراتب الأساسي وتجمعه في إجمالي واحد، مع زر لمسح الكل والبدء من جديد. يقدر يعدل أو يحذف أي إدخال، والبيانات تنحفظ في الجهاز. Overtime pay log and calculator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Literata:opsz,wght@7..72,600&display=swap" rel="stylesheet">
 <style>
@@ -99,7 +99,7 @@ li button.x.sure{background:var(--red);color:#fff;border-color:var(--red)}
 </style>
 <ul id="ls"></ul>
 <div class="cb"><button class="clr" id="clr" type="button" hidden>مسح كل الإدخالات</button><button class="no" id="clrNo" type="button" hidden>لا، رجوع</button></div>
-<p class="note">كل اللي تسجله ينحفظ في جوالك. الأيام اللي تطلع راحة في جدولك تنحسب دبل تلقائياً، وتقدر تغيّرها من خانة النوع.</p>
+<p class="note">كل اللي تسجله ينحفظ في جوالك. أول يوم راحة في جدولك ينحسب دبل تلقائياً، وباقي الأيام نورمال، وتقدر تغيّرها من خانة النوع.</p>
 </main>
 <script>
 {
@@ -113,7 +113,9 @@ const fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDi
 const hrs=n=>(Math.round(n*100)/100).toString();
 const ymd=s=>s.split('-').map(Number);
 const utc=s=>{const[y,m,d]=ymd(s);return Date.UTC(y,m-1,d)};
-const shift=s=>CYC[(((utc(s)-BASE)/864e5)%18+18)%18];
+const idx=s=>(((utc(s)-BASE)/864e5)%18+18)%18;
+const shift=s=>CYC[idx(s)];
+const isDbl=s=>idx(s)===6||idx(s)===15;
 const dayName=s=>DAYS[new Date(utc(s)).getUTCDay()];
 const today=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 let st={sal:'',nh:'',dh:''},log=[],edit=null,del=null,clr=false;
@@ -129,9 +131,9 @@ if(!s){$('sh').textContent='';return}
 const sh=shift(s);
 $('sh').innerHTML='';
 $('sh').append(dayName(s)+' · دوامك: ');
-const b=document.createElement('b');b.textContent=sh;$('sh').append(b);
+const b=document.createElement('b');b.textContent=sh==='راحة'?(isDbl(s)?'راحة (أول يوم، دبل)':'راحة (نورمال)'):sh;$('sh').append(b);
 }
-function onDate(){showShift();if($('d').value)$('t').value=shift($('d').value)==='راحة'?'d':'n'}
+function onDate(){showShift();if($('d').value)$('t').value=isDbl($('d').value)?'d':'n'}
 function resetForm(){edit=null;$('d').value=today();$('h').value='';onDate();$('sv').textContent='إضافة';$('ft').textContent='إضافة ساعات';$('cn').hidden=true;$('box').classList.remove('editing');$('err').textContent=''}
 function render(){
 const rows=log.slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.at-a.at);
