@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حاسبة الأوفر تايم</title>
-<meta name="claude:search" content="حاسبة وسجل أوفر تايم بالعربي. يختار المستخدم التاريخ ويكتب عدد الساعات، وتحدد الصفحة النورمال أو الدبل من جدول الدوام (أول يوم راحة دبل)، وتحسب المبلغ من الراتب الأساسي وتجمعه في إجمالي واحد، مع زر لمسح الكل والبدء من جديد. يقدر يعدل أو يحذف أي إدخال، والبيانات تنحفظ في الجهاز. Overtime pay log and calculator.">
+<meta name="claude:search" content="حاسبة وسجل أوفر تايم بالعربي. يختار المستخدم التاريخ ويكتب عدد الساعات، وتحدد الصفحة النورمال أو الدبل من جدول الدوام (أول يوم راحة دبل)، وتحسب المبلغ من الراتب الأساسي وتجمعه في إجمالي واحد، مع زر لمسح الكل والبدء من جديد. يقدر يعدل أو يحذف أي إدخال، والبيانات تنحفظ في الجهاز. Overtime pay log and calculator in Arabic and English, with a language switch button.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Literata:opsz,wght@7..72,600&display=swap" rel="stylesheet">
 <style>
@@ -29,10 +29,15 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 </head>
 <body>
 <main>
-<h1>حاسبة الأوفر تايم</h1>
-<p class="sub">النورمال = الأساسي ÷ 210 × 1.5 &nbsp;·&nbsp; الدبل = الأساسي ÷ 210 × 2</p>
+<style>
+.top{display:flex;align-items:flex-start;gap:12px}
+.top h1{flex:1}
+.lang{height:44px;padding:0 14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;font-weight:600;flex:none}
+</style>
+<div class="top"><h1 data-k="title">حاسبة الأوفر تايم</h1><button class="lang" id="lang" type="button">English</button></div>
+<p class="sub" data-k="formula">النورمال = الأساسي ÷ 210 × 1.5 · الدبل = الأساسي ÷ 210 × 2</p>
 <div class="f">
-<label for="sal">الراتب الأساسي (ريال)</label>
+<label for="sal" data-k="salary">الراتب الأساسي (ريال)</label>
 <input id="sal" class="num" type="number" inputmode="decimal" min="0" placeholder="اكتب راتبك الأساسي">
 </div>
 
@@ -46,24 +51,22 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .sec{height:50px;padding:0 18px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 .err{color:var(--red);font-size:14px;min-height:20px;margin:8px 0 0}
 .editing{outline:2px solid var(--blue)}
+[dir=ltr] input,[dir=ltr] select{text-align:left}
 </style>
 <section class="add" id="box">
 <h2 id="ft">إضافة ساعات</h2>
 <div class="two">
-<div class="f"><label for="d">التاريخ</label><input id="d" type="date"></div>
-<div class="f"><label for="h">عدد الساعات</label><input id="h" class="num" type="number" inputmode="decimal" min="0" step="0.5" placeholder="2"></div>
+<div class="f"><label for="d" data-k="date">التاريخ</label><input id="d" type="date"></div>
+<div class="f"><label for="h" data-k="hours">عدد الساعات</label><input id="h" class="num" type="number" inputmode="decimal" min="0" step="0.5" placeholder="2"></div>
 </div>
 <p class="shift" id="sh"></p>
-<div class="f"><label for="t">النوع</label>
-<select id="t"><option value="n">نورمال (× 1.5)</option><option value="d">دبل (× 2)</option></select></div>
-<div class="btns"><button class="pri" id="sv" type="button">إضافة</button><button class="sec" id="cn" type="button" hidden>إلغاء</button></div>
+<div class="f"><label for="t" data-k="type">النوع</label>
+<select id="t"><option value="n" data-k="optN">نورمال (× 1.5)</option><option value="d" data-k="optD">دبل (× 2)</option></select></div>
+<div class="btns"><button class="pri" id="sv" type="button">إضافة</button><button class="sec" id="cn" type="button" hidden data-k="cancel">إلغاء</button></div>
 <p class="err" id="err"></p>
 </section>
 
 <style>
-.per{display:flex;align-items:center;gap:8px;margin:26px 0 12px}
-.per button{width:44px;height:44px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;flex:none}
-.per p{flex:1;text-align:center;margin:0;font-weight:600}
 .tot{background:var(--blue);color:#fff;border-radius:14px;padding:18px 20px;margin-bottom:12px}
 .tot p{margin:0}.tot .l{font-size:14px;opacity:.9}
 .tot .v{font-size:44px;line-height:1.1;margin-top:4px}
@@ -73,11 +76,11 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .c p{margin:0}.c .l{font-size:13px;color:var(--mut)}.c .v{font-size:22px;margin-top:2px}
 .c.n .v{color:var(--blue)}.c.dd .v{color:var(--red)}
 </style>
-<h2>الإجمالي</h2>
-<div class="tot"><p class="l">إجمالي الأوفر تايم</p><p class="v num"><span id="tot">0.00</span> <small>ريال</small></p></div>
+<h2 data-k="summary">الإجمالي</h2>
+<div class="tot"><p class="l" data-k="total">إجمالي الأوفر تايم</p><p class="v num"><span id="tot">0.00</span> <small data-k="sar">ريال</small></p></div>
 <div class="grid">
-<div class="c n"><p class="l">النورمال</p><p class="v num" id="np">0.00</p><p class="l" id="nh">0 ساعة</p></div>
-<div class="c dd"><p class="l">الدبل</p><p class="v num" id="dp">0.00</p><p class="l" id="dh">0 ساعة</p></div>
+<div class="c n"><p class="l" data-k="normal">النورمال</p><p class="v num" id="np">0.00</p><p class="l" id="nh"></p></div>
+<div class="c dd"><p class="l" data-k="double">الدبل</p><p class="v num" id="dp">0.00</p><p class="l" id="dh"></p></div>
 </div>
 
 <style>
@@ -98,16 +101,19 @@ li button.x.sure{background:var(--red);color:#fff;border-color:var(--red)}
 .clr.sure{background:var(--red);color:#fff;border-color:var(--red)}
 </style>
 <ul id="ls"></ul>
-<div class="cb"><button class="clr" id="clr" type="button" hidden>مسح كل الإدخالات</button><button class="no" id="clrNo" type="button" hidden>لا، رجوع</button></div>
-<p class="note">كل اللي تسجله ينحفظ في جوالك. أول يوم راحة في جدولك ينحسب دبل تلقائياً، وباقي الأيام نورمال، وتقدر تغيّرها من خانة النوع.</p>
+<div class="cb"><button class="clr" id="clr" type="button" hidden></button><button class="no" id="clrNo" type="button" hidden data-k="back">لا، رجوع</button></div>
+<p class="note" data-k="note">كل اللي تسجله ينحفظ في جوالك. أول يوم راحة في جدولك ينحسب دبل تلقائياً، وباقي الأيام نورمال، وتقدر تغيّرها من خانة النوع.</p>
 </main>
 <script>
 {
 const $=id=>document.getElementById(id);
 const KS='ot-calc-v1',KL='ot-log-v1';
-const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-const CYC=[...Array(6).fill('نهار'),...Array(3).fill('راحة'),...Array(6).fill('ليل'),...Array(3).fill('راحة')];
+const L={
+ar:{title:'حاسبة الأوفر تايم',formula:'النورمال = الأساسي ÷ 210 × 1.5 · الدبل = الأساسي ÷ 210 × 2',salary:'الراتب الأساسي (ريال)',salPh:'اكتب راتبك الأساسي',date:'التاريخ',hours:'عدد الساعات',type:'النوع',optN:'نورمال (× 1.5)',optD:'دبل (× 2)',cancel:'إلغاء',summary:'الإجمالي',total:'إجمالي الأوفر تايم',sar:'ريال',normal:'النورمال',double:'الدبل',back:'لا، رجوع',note:'كل اللي تسجله ينحفظ في جوالك. أول يوم راحة في جدولك ينحسب دبل تلقائياً، وباقي الأيام نورمال، وتقدر تغيّرها من خانة النوع.',add:'إضافة',addT:'إضافة ساعات',save:'حفظ التعديل',editT:'تعديل الإدخال',hr:'ساعة',yourShift:' · دوامك: ',offD:'راحة (أول يوم، دبل)',offN:'راحة (نورمال)',day:'نهار',night:'ليل',clr:'مسح كل الإدخالات',clrSure:'متأكد؟ اضغط مرة ثانية للمسح',empty:'ما فيه ساعات مسجلة',edit:'تعديل',del:'حذف',sure:'متأكد؟',no:'لا',tagN:'نورمال',tagD:'دبل',eDate:'اختر التاريخ',eHrs:'اكتب عدد ساعات أكبر من صفر',eSal:'اكتب راتبك الأساسي فوق',other:'English',
+days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],mon:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']},
+en:{title:'Overtime calculator',formula:'Normal = basic ÷ 210 × 1.5 · Double = basic ÷ 210 × 2',salary:'Basic salary (SAR)',salPh:'Enter your basic salary',date:'Date',hours:'Hours',type:'Type',optN:'Normal (× 1.5)',optD:'Double (× 2)',cancel:'Cancel',summary:'Summary',total:'Total overtime',sar:'SAR',normal:'Normal',double:'Double',back:'No, go back',note:'Everything you log is saved on your phone. The first rest day in your schedule counts as double automatically, the other days as normal, and you can change it in the Type field.',add:'Add',addT:'Add hours',save:'Save changes',editT:'Edit entry',hr:'h',yourShift:' · Your shift: ',offD:'Rest (first day, double)',offN:'Rest (normal)',day:'Day',night:'Night',clr:'Clear all entries',clrSure:'Sure? Tap again to clear',empty:'No hours logged yet',edit:'Edit',del:'Delete',sure:'Sure?',no:'No',tagN:'Normal',tagD:'Double',eDate:'Pick a date',eHrs:'Enter hours greater than zero',eSal:'Enter your basic salary above',other:'عربي',
+days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']}};
+const CYC=[...Array(6).fill('day'),...Array(3).fill('off'),...Array(6).fill('night'),...Array(3).fill('off')];
 const BASE=Date.UTC(2026,11,29);
 const fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const hrs=n=>(Math.round(n*100)/100).toString();
@@ -116,62 +122,71 @@ const utc=s=>{const[y,m,d]=ymd(s);return Date.UTC(y,m-1,d)};
 const idx=s=>(((utc(s)-BASE)/864e5)%18+18)%18;
 const shift=s=>CYC[idx(s)];
 const isDbl=s=>idx(s)===6||idx(s)===15;
-const dayName=s=>DAYS[new Date(utc(s)).getUTCDay()];
 const today=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
-let st={sal:'',nh:'',dh:''},log=[],edit=null,del=null,clr=false;
+let st={sal:'',nh:'',dh:'',lang:'ar'},log=[],edit=null,del=null,clr=false;
 try{st=Object.assign(st,JSON.parse(localStorage.getItem(KS)||'{}'))}catch(e){}
 try{log=JSON.parse(localStorage.getItem(KL)||'[]')}catch(e){}
+if(!L[st.lang])st.lang='ar';
+const T=k=>L[st.lang][k];
+const dayName=s=>T('days')[new Date(utc(s)).getUTCDay()];
 const saveS=()=>{try{localStorage.setItem(KS,JSON.stringify(st))}catch(e){}};
 const saveL=()=>{try{localStorage.setItem(KL,JSON.stringify(log))}catch(e){}};
 const rate=()=>(parseFloat(st.sal)||0)/210;
 const amt=e=>e.h*rate()*(e.t==='d'?2:1.5);
+function formTitles(){$('sv').textContent=T(edit?'save':'add');$('ft').textContent=T(edit?'editT':'addT')}
+function apply(){
+const r=document.documentElement;r.lang=st.lang;r.dir=st.lang==='ar'?'rtl':'ltr';
+document.querySelectorAll('[data-k]').forEach(el=>el.textContent=T(el.dataset.k));
+document.title=T('title');$('sal').placeholder=T('salPh');$('lang').textContent=T('other');
+$('err').textContent='';formTitles();showShift();render();
+}
 function showShift(){
 const s=$('d').value;
 if(!s){$('sh').textContent='';return}
 const sh=shift(s);
-$('sh').innerHTML='';
-$('sh').append(dayName(s)+' · دوامك: ');
-const b=document.createElement('b');b.textContent=sh==='راحة'?(isDbl(s)?'راحة (أول يوم، دبل)':'راحة (نورمال)'):sh;$('sh').append(b);
+$('sh').textContent=dayName(s)+T('yourShift');
+const b=document.createElement('b');b.textContent=sh==='off'?T(isDbl(s)?'offD':'offN'):T(sh);$('sh').append(b);
 }
 function onDate(){showShift();if($('d').value)$('t').value=isDbl($('d').value)?'d':'n'}
-function resetForm(){edit=null;$('d').value=today();$('h').value='';onDate();$('sv').textContent='إضافة';$('ft').textContent='إضافة ساعات';$('cn').hidden=true;$('box').classList.remove('editing');$('err').textContent=''}
+function resetForm(){edit=null;$('d').value=today();$('h').value='';onDate();formTitles();$('cn').hidden=true;$('box').classList.remove('editing');$('err').textContent=''}
 function render(){
 const rows=log.slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.at-a.at);
 let nh=0,dh=0,np=0,dp=0;
 rows.forEach(e=>{if(e.t==='d'){dh+=e.h;dp+=amt(e)}else{nh+=e.h;np+=amt(e)}});
 $('tot').textContent=fmt(np+dp);$('np').textContent=fmt(np);$('dp').textContent=fmt(dp);
-$('nh').textContent=hrs(nh)+' ساعة';$('dh').textContent=hrs(dh)+' ساعة';
+$('nh').textContent=hrs(nh)+' '+T('hr');$('dh').textContent=hrs(dh)+' '+T('hr');
 const ls=$('ls');ls.innerHTML='';
-$('clr').hidden=!rows.length;$('clrNo').hidden=!clr||!rows.length;$('clr').className='clr'+(clr?' sure':'');$('clr').textContent=clr?'متأكد؟ اضغط مرة ثانية للمسح':'مسح كل الإدخالات';
-if(!rows.length){const li=document.createElement('li');li.className='empty';li.textContent='ما فيه ساعات مسجلة';ls.append(li);return}
+$('clr').hidden=!rows.length;$('clrNo').hidden=!clr||!rows.length;$('clr').className='clr'+(clr?' sure':'');$('clr').textContent=T(clr?'clrSure':'clr');
+if(!rows.length){const li=document.createElement('li');li.className='empty';li.textContent=T('empty');ls.append(li);return}
 rows.forEach(e=>{
 const li=document.createElement('li');
 const i=document.createElement('div');i.className='i';
-const a=document.createElement('div');a.className='a num';a.textContent=fmt(amt(e))+' ريال';
+const a=document.createElement('div');a.className='a num';a.textContent=fmt(amt(e))+' '+T('sar');
 const m=document.createElement('div');m.className='m';
 const [y,mo,d]=ymd(e.d);
-m.textContent=dayName(e.d)+' '+d+' '+MON[mo-1]+' · '+hrs(e.h)+' ساعة ';
-const tg=document.createElement('span');tg.className='tg '+e.t;tg.textContent=e.t==='d'?'دبل':'نورمال';m.append(tg);
+m.textContent=dayName(e.d)+' '+d+' '+T('mon')[mo-1]+' · '+hrs(e.h)+' '+T('hr')+' ';
+const tg=document.createElement('span');tg.className='tg '+e.t;tg.textContent=T(e.t==='d'?'tagD':'tagN');m.append(tg);
 i.append(a,m);
-const ed=document.createElement('button');ed.type='button';ed.textContent='تعديل';
-ed.onclick=()=>{edit=e.id;$('d').value=e.d;$('h').value=e.h;showShift();$('t').value=e.t;$('sv').textContent='حفظ التعديل';$('ft').textContent='تعديل الإدخال';$('cn').hidden=false;$('box').classList.add('editing');$('err').textContent='';$('box').scrollIntoView({behavior:'smooth'});$('h').focus({preventScroll:true})};
-const x=document.createElement('button');x.type='button';x.className='x'+(del===e.id?' sure':'');x.textContent=del===e.id?'متأكد؟':'حذف';
+const ed=document.createElement('button');ed.type='button';ed.textContent=T('edit');
+ed.onclick=()=>{edit=e.id;$('d').value=e.d;$('h').value=e.h;showShift();$('t').value=e.t;formTitles();$('cn').hidden=false;$('box').classList.add('editing');$('err').textContent='';$('box').scrollIntoView({behavior:'smooth'});$('h').focus({preventScroll:true})};
+const x=document.createElement('button');x.type='button';x.className='x'+(del===e.id?' sure':'');x.textContent=T(del===e.id?'sure':'del');
 x.onclick=()=>{if(del===e.id){log=log.filter(q=>q.id!==e.id);del=null;if(edit===e.id)resetForm();saveL()}else del=e.id;render()};
-if(del===e.id){const no=document.createElement('button');no.type='button';no.textContent='لا';no.onclick=()=>{del=null;render()};li.append(i,no,x)}else li.append(i,ed,x);
+if(del===e.id){const no=document.createElement('button');no.type='button';no.textContent=T('no');no.onclick=()=>{del=null;render()};li.append(i,no,x)}else li.append(i,ed,x);
 ls.append(li);
 });
 }
 function save(){
 const d=$('d').value,h=parseFloat($('h').value),t=$('t').value;
-if(!d){$('err').textContent='اختر التاريخ';return}
-if(!(h>0)){$('err').textContent='اكتب عدد ساعات أكبر من صفر';return}
-if(!(parseFloat(st.sal)>0)){$('err').textContent='اكتب راتبك الأساسي فوق';$('sal').focus();return}
+if(!d){$('err').textContent=T('eDate');return}
+if(!(h>0)){$('err').textContent=T('eHrs');return}
+if(!(parseFloat(st.sal)>0)){$('err').textContent=T('eSal');$('sal').focus();return}
 if(edit){const e=log.find(q=>q.id===edit);if(e){e.d=d;e.h=h;e.t=t}}
 else log.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),d,h,t,at:Date.now()});
 saveL();del=null;clr=false;resetForm();render();
 }
 $('sal').value=st.sal||'';
 $('sal').addEventListener('input',()=>{st.sal=$('sal').value;saveS();render()});
+$('lang').addEventListener('click',()=>{st.lang=st.lang==='ar'?'en':'ar';saveS();apply()});
 $('d').addEventListener('input',onDate);
 $('d').addEventListener('change',onDate);
 $('sv').addEventListener('click',save);
@@ -179,10 +194,10 @@ $('h').addEventListener('keydown',e=>{if(e.key==='Enter')save()});
 $('cn').addEventListener('click',resetForm);
 $('clrNo').addEventListener('click',()=>{clr=false;render()});
 $('clr').addEventListener('click',()=>{if(clr){log=[];clr=false;del=null;resetForm();saveL()}else clr=true;render()});
-resetForm();render();
+resetForm();apply();
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({d:$('d').value,h:$('h').value,t:$('t').value,edit}));
-hot?.ready?.(s=>{if(!s)return;if(s.d){$('d').value=s.d;showShift()}if(s.h)$('h').value=s.h;if(s.t)$('t').value=s.t;if(s.edit&&log.some(e=>e.id===s.edit)){edit=s.edit;$('sv').textContent='حفظ التعديل';$('ft').textContent='تعديل الإدخال';$('cn').hidden=false;$('box').classList.add('editing')}render()});
+hot?.ready?.(s=>{if(!s)return;if(s.d){$('d').value=s.d;showShift()}if(s.h)$('h').value=s.h;if(s.t)$('t').value=s.t;if(s.edit&&log.some(e=>e.id===s.edit)){edit=s.edit;formTitles();$('cn').hidden=false;$('box').classList.add('editing')}render()});
 }
 </script>
 </body>
